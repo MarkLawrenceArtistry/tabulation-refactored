@@ -164,18 +164,18 @@ header, .container {
     left: -15%;
     background-image: url('../Assets/mr-and-ms-logo.png');
     background-position: center;
-    background-size: 220%; /* Adjusted size for better visibility */
-    animation: fadeInLeft 1s ease-out 0.2s forwards; /* Added delay */
+    background-size: 220%;
+    animation: fadeInLeft 1s ease-out 0.2s forwards; 
 }
 
 .background-container::after {
     opacity: 0; 
     right: -13%;
-    background-image: url('../Assets/king-and-queen-logo.png');
+    background-image: url('../Assets/N');
     background-position: center;
-    background-size: 220%; /* Adjusted size for better visibility */
-    animation: fadeInRight 1s ease-out 0.2s forwards; /* Added delay */
-}
+    background-size: 220%;
+    animation: fadeInRight 1s ease-out 0.2s forwards;
+} 
 
 /* 4. You must include the animation keyframes for the animations to work */
 @keyframes fadeInLeft {

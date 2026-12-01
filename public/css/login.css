@@ -59,9 +59,8 @@ content: '';
     background-repeat: no-repeat;
     opacity: 0; 
     left: -15%;
-    background-image: url('../Assets/mr-and-ms-logo.png');
     background-position: center;
-    background-size: 200%;
+    background-size: 100%;
     animation: fadeInLeft 1s ease-out forwards;
 }
 
@@ -75,7 +74,7 @@ content: '';
     background-repeat: no-repeat;
     opacity: 0; 
     right: -13%;
-    background-image: url('../Assets/king-and-queen-logo.png');
+
     background-position: center;
     background-size: 200%;
     animation: fadeInRight 1s ease-out forwards;
