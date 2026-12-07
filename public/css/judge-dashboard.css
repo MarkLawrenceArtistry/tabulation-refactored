@@ -268,3 +268,375 @@ a.judge-now-btn:hover {
     background-color: var(--primary-darker-color);
     transform: scale(1.03);
 }
+
+
+/* ==========================================================================
+   RESPONSIVE STYLES (All Devices, iPads & Tablets)
+   ========================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Ensure both .contest-grid and .segments-grid remain fluid */
+.contest-grid,
+.segments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* --- iPad Pro 12.9" Landscape & Large Tablets (1025px - 1366px) --- */
+@media screen and (max-width: 1366px) {
+    .container {
+        padding: 1.75rem;
+    }
+
+    .contest-grid,
+    .segments-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        gap: 1.75rem;
+    }
+}
+
+/* --- iPad Air / iPad Pro 11" Landscape & Medium Tablets (1025px - 1194px) --- */
+@media screen and (max-width: 1194px) {
+    .page-title {
+        font-size: 2.2rem;
+    }
+
+    .contest-grid,
+    .segments-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+        gap: 1.5rem;
+    }
+
+    .background-container::before,
+    .background-container::after {
+        background-size: 180%;
+    }
+}
+
+/* --- All Tablets & iPads: Portrait (768px - 1024px) & Landscape iPad/iPad Mini (<= 1024px) --- */
+@media screen and (max-width: 1024px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    header h1 {
+        font-size: 1.75rem;
+        margin: 0;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        padding-bottom: 0.85rem;
+    }
+
+    .contest-grid,
+    .segments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .contest-card img {
+        height: 210px;
+    }
+
+    .contest-card-body {
+        padding: 1.25rem;
+    }
+
+    .instructions-accordion {
+        margin-bottom: 2rem;
+    }
+
+    .instructions-accordion summary {
+        padding: 1.25rem;
+        font-size: 1.1rem;
+    }
+
+    .background-container::before {
+        left: -20%;
+        background-size: 160%;
+    }
+
+    .background-container::after {
+        right: -18%;
+        background-size: 160%;
+    }
+}
+
+/* --- Dedicated iPad & Tablet Portrait Tuning (iPad Mini, iPad, iPad Air, iPad Pro 11"/12.9") --- */
+@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+    .container {
+        padding: 1.5rem 1.75rem;
+    }
+
+    .contest-grid,
+    .segments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .contest-card img {
+        height: 200px;
+    }
+
+    .background-container::before,
+    .background-container::after {
+        width: 65%;
+        background-size: contain;
+    }
+
+    .background-container::before {
+        left: -22%;
+    }
+
+    .background-container::after {
+        right: -20%;
+    }
+}
+
+/* --- Dedicated iPad & Tablet Landscape Tuning --- */
+@media screen and (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+    .contest-grid,
+    .segments-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    }
+
+    .contest-card img {
+        height: 200px;
+    }
+}
+
+/* --- Small Tablets Portrait (600px - 767px, e.g., 7"-8" Android Tablets & Foldables) --- */
+@media screen and (max-width: 767px) {
+    .container {
+        padding: 1.25rem;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    header h1 {
+        font-size: 1.55rem;
+    }
+
+    .user-info {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 0.95rem;
+    }
+
+    .page-title {
+        font-size: 1.65rem;
+        padding-bottom: 0.75rem;
+    }
+
+    .card {
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .contest-grid,
+    .segments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .contest-card img {
+        height: 175px;
+    }
+
+    .contest-card-body {
+        padding: 1rem;
+    }
+
+    .contest-card-body h3 {
+        font-size: 1.05rem;
+        margin-bottom: 1rem;
+    }
+
+    .instructions-accordion summary {
+        padding: 1.1rem;
+        font-size: 1.05rem;
+    }
+
+    .instructions-content {
+        padding: 0 1.1rem 1.1rem 1.1rem;
+    }
+
+    .instructions-content li {
+        padding: 0.9rem 1rem 0.9rem 2.75rem;
+        font-size: 0.9rem;
+    }
+
+    .instructions-content li::before {
+        left: 1rem;
+        font-size: 1rem;
+    }
+
+    .background-container::before,
+    .background-container::after {
+        width: 70%;
+        background-size: contain;
+    }
+}
+
+/* --- Narrow Portrait Tablets & Large Phones (<= 599px) --- */
+@media screen and (max-width: 599px) {
+    .contest-grid,
+    .segments-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .contest-card img {
+        height: 190px;
+    }
+}
+
+/* --- Mobile Phones (<= 480px) --- */
+@media screen and (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.35rem;
+    }
+
+    .user-info {
+        font-size: 0.9rem;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+        padding-bottom: 0.65rem;
+    }
+
+    .card {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.25rem;
+    }
+
+    .contest-card {
+        border-radius: 12px;
+    }
+
+    .contest-card img {
+        height: 165px;
+    }
+
+    .contest-card-body {
+        padding: 1rem;
+    }
+
+    .contest-card-body h3 {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    button,
+    a.judge-now-btn {
+        padding: 0.7rem 1rem;
+        font-size: 0.95rem;
+        min-height: 44px;
+    }
+
+    .instructions-accordion {
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .instructions-accordion summary {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+
+    .instructions-content li {
+        padding: 0.85rem 0.9rem 0.85rem 2.4rem;
+        font-size: 0.88rem;
+    }
+
+    .instructions-content li::before {
+        left: 0.85rem;
+    }
+
+    .background-container::before {
+        left: -25%;
+        width: 80%;
+        background-size: contain;
+    }
+
+    .background-container::after {
+        right: -25%;
+        width: 80%;
+        background-size: contain;
+    }
+}
+
+/* --- Short Landscape Screens (Phones & Compact Tablets in Landscape) --- */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .container {
+        padding: 1rem 1.5rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .contest-card img {
+        height: 145px;
+    }
+}
+
+/* --- Touch Device Ergonomics (iPads, Tablets, Phones) --- */
+@media (hover: none) and (pointer: coarse) {
+    button,
+    a.judge-now-btn,
+    .instructions-accordion summary {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .instructions-accordion summary {
+        display: block;
+    }
+
+    .contest-card:hover,
+    button:hover,
+    a.judge-now-btn:hover {
+        transform: none;
+    }
+}

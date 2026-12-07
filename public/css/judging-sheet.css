@@ -254,3 +254,399 @@ header #view-mode-toggle:hover {
 .view-carousel .candidate-judging-card.active .card-nav-btn {
     display: flex;
 }
+
+
+/* ==========================================================================
+   UNIFIED TABLET / iPAD RESPONSIVE UX (All Tablets, iPads & Mobile)
+   ========================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+.view-card #judging-cards-container {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+}
+
+.view-carousel .candidate-judging-card.active {
+    position: relative;
+}
+
+/* Prevent score input from overlapping its "%" suffix on any device */
+.candidate-judging-card .criterion-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.candidate-judging-card .criterion-item label {
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.candidate-judging-card .criterion-item > div,
+.candidate-judging-card .score-input-wrapper,
+.candidate-judging-card .input-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 0.35rem;
+    min-width: 96px;
+    max-width: 120px;
+}
+
+.candidate-judging-card .criterion-item input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 64px;
+    box-sizing: border-box;
+}
+
+/* --- ALL TABLETS & iPADS (Landscape & Portrait: iPad, iPad Mini, iPad Air,
+       iPad Pro 11"/12.9"/13", Galaxy Tab, Surface, Fire HD, Lenovo Tab) --- */
+@media screen and (max-width: 1366px), (pointer: coarse) and (max-width: 1440px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        gap: 0.85rem 1rem;
+    }
+
+    header h1 {
+        order: -1;
+        width: 100%;
+        flex-grow: 0;
+        margin: 0;
+        text-align: center;
+        font-size: 1.55rem;
+        line-height: 1.3;
+    }
+
+    header #back-to-dashboard {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    header .header-controls {
+        width: auto;
+        flex: 1 1 auto;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+    }
+
+    .judging-controls {
+        gap: 0.6rem;
+    }
+
+    .judging-controls select,
+    header #view-mode-toggle,
+    header #back-to-dashboard {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .judging-controls select {
+        padding-right: 2.2rem;
+    }
+
+    /* Use top #carousel-nav cleanly on all tablets instead of clipped side circles */
+    .view-carousel .candidate-judging-card.active .card-nav-btn {
+        display: none;
+    }
+
+    .carousel-nav-container {
+        max-width: 900px;
+        padding: 0.9rem 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .view-carousel .candidate-judging-card.active {
+        min-width: 0;
+        width: 100%;
+        max-width: 900px;
+        align-items: stretch;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-image {
+        flex: 0 0 42%;
+        width: 42%;
+        max-width: 370px;
+        height: auto;
+        object-fit: contain;
+        align-self: center;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-content {
+        flex: 1 1 58%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .view-carousel .candidate-judging-card.active .criterion-item label {
+        font-size: 1.15rem;
+    }
+
+    .view-carousel .candidate-judging-card.active .lock-scores-btn {
+        margin-top: 1.5rem;
+        width: 100%;
+    }
+}
+
+/* --- Standard Tablets & iPads Portrait / 10" Landscape (<= 1024px) --- */
+@media screen and (max-width: 1024px) {
+    .container {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .view-card #judging-cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .carousel-nav-container,
+    .view-carousel .candidate-judging-card.active {
+        max-width: 100%;
+    }
+
+    .judging-controls select {
+        max-width: 240px;
+        text-overflow: ellipsis;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-image {
+        flex: 0 0 40%;
+        width: 40%;
+        max-width: 330px;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-content {
+        flex: 1 1 60%;
+    }
+
+    .view-carousel .candidate-judging-card.active .criterion-item label {
+        font-size: 1.05rem;
+    }
+}
+
+/* --- Portrait Tablets Header Wrapping (<= 820px) --- */
+@media screen and (max-width: 820px) {
+    header {
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    header #back-to-dashboard {
+        order: 1;
+    }
+
+    header .header-controls {
+        order: 2;
+        width: 100%;
+        flex-basis: 100%;
+        justify-content: center;
+    }
+}
+
+/* --- Small Tablets Portrait (640px - 767px: iPad Mini 6/7 744px, 8" Android Tablets) --- */
+/* Preserves the iPad side-by-side card UX & 2-column grid */
+@media screen and (max-width: 767px) {
+    .container {
+        padding: 1rem 1.15rem;
+    }
+
+    .view-card #judging-cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-image {
+        flex: 0 0 38%;
+        width: 38%;
+        max-width: 260px;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-content {
+        flex: 1 1 62%;
+    }
+
+    .view-carousel .candidate-judging-card.active .criterion-item label {
+        font-size: 0.98rem;
+    }
+
+    .carousel-nav-btn {
+        font-size: 0.95rem;
+        padding: 0.65rem 1rem;
+    }
+
+    #carousel-status {
+        font-size: 1rem;
+        text-align: center;
+    }
+}
+
+/* --- Compact 7" Portrait Tablets & Large Phones (<= 639px) --- */
+@media screen and (max-width: 639px) {
+    .view-carousel .candidate-judging-card.active {
+        flex-direction: column;
+        max-width: 540px;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-image {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: contain;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-content {
+        flex: none;
+        width: 100%;
+    }
+
+    .view-carousel .candidate-judging-card.active .criterion-item label {
+        font-size: 1.05rem;
+    }
+}
+
+/* --- Narrow Portrait Screens & Phones (<= 599px) --- */
+@media screen and (max-width: 599px) {
+    .view-card #judging-cards-container {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    header .header-controls {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.65rem;
+    }
+
+    .judging-controls {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .judging-controls select {
+        flex: 1 1 140px;
+        max-width: 100%;
+    }
+
+    header #view-mode-toggle,
+    header #back-to-dashboard {
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+    }
+}
+
+/* --- Mobile Phones (<= 480px) --- */
+@media screen and (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.25rem;
+    }
+
+    .carousel-nav-container {
+        padding: 0.75rem;
+        gap: 0.5rem;
+        border-radius: 12px;
+        margin-bottom: 1.25rem;
+    }
+
+    .carousel-nav-btn {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.85rem;
+        gap: 0.3rem;
+    }
+
+    .carousel-nav-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    #carousel-status {
+        font-size: 0.9rem;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-image {
+        max-height: 240px;
+    }
+
+    .view-carousel .candidate-judging-card.active .criterion-item label {
+        font-size: 0.98rem;
+    }
+
+    .view-carousel .candidate-judging-card.active .lock-scores-btn {
+        margin-top: 1.25rem;
+    }
+
+    .modal-overlay .modal {
+        width: calc(100% - 2rem);
+        max-width: 100%;
+        padding: 1.25rem;
+    }
+}
+
+/* --- Short Landscape Screens (Compact Tablets & Phones in Landscape) --- */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .container {
+        padding: 1rem 1.5rem;
+    }
+
+    .carousel-nav-container {
+        margin-bottom: 1rem;
+        padding: 0.65rem 1rem;
+    }
+
+    .view-carousel .candidate-judging-card.active .card-image {
+        max-height: 240px;
+    }
+
+    .view-carousel .candidate-judging-card.active .lock-scores-btn {
+        margin-top: 1.25rem;
+    }
+}
+
+/* --- Touch Device Ergonomics (All iPads, Tablets & Phones) --- */
+@media (hover: none) and (pointer: coarse) {
+    .judging-controls select,
+    header #view-mode-toggle,
+    header #back-to-dashboard,
+    .carousel-nav-btn,
+    .candidate-judging-card .lock-scores-btn {
+        min-height: 44px;
+    }
+
+    /* Prevents iPadOS/iOS Safari from auto-zooming when tapping score inputs */
+    .candidate-judging-card .criterion-item input {
+        font-size: 1rem;
+        min-height: 40px;
+    }
+
+    .card-nav-btn:hover {
+        transform: translateY(-50%);
+    }
+}
